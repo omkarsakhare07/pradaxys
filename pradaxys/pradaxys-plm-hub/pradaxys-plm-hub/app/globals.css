@@ -1,0 +1,30 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+:root{--bg:255 255 255;--sf:248 248 248;--ink:10 10 10;--mu:100 100 100;--pl:10 10 10;--rd:10 10 10;--gd:150 150 150;--ln:228 228 228}
+.lt{--bg:255 255 255;--sf:248 248 248;--ink:10 10 10;--mu:100 100 100;--ln:228 228 228}
+.dark{--bg:10 10 10;--sf:20 20 20;--ink:245 245 245;--mu:165 165 165;--pl:245 245 245;--rd:245 245 245;--gd:120 120 120;--ln:46 46 46}
+html{scroll-behavior:smooth;color-scheme:light}.dark{color-scheme:dark}
+body{@apply overflow-x-hidden bg-bg text-ink antialiased font-sans}
+img,svg{max-width:100%}
+@layer components{
+.wrap{@apply mx-auto max-w-6xl px-4}
+.btn{@apply inline-flex items-center justify-center gap-2 rounded-full border border-ink bg-ink px-6 py-3 font-semibold text-bg transition duration-300 hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink}
+.btn-ghost{@apply !bg-transparent !text-ink hover:!bg-ink hover:!text-bg}
+.btn-gold{@apply !border-white !bg-white !text-black}
+.card{@apply block rounded-2xl border border-ln bg-sf p-6 transition duration-300 hover:-translate-y-1 hover:border-ink}
+.inp{@apply w-full rounded-lg border border-ln bg-bg px-3 py-2.5 text-ink focus:border-ink focus:outline-none}
+.h2{@apply text-2xl sm:text-3xl font-extrabold tracking-tight md:text-5xl}}
+.font-display{font-family:ui-sans-serif,system-ui,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:-.02em}
+.grid-bg{background-image:linear-gradient(rgb(var(--ln)/.7) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--ln)/.7) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+.ulink::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:rgb(var(--ink));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.ulink:hover::after,.ulink[aria-current]::after{transform:scaleX(1)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),background-color .3s,border-color .3s,color .3s}
+.js .rv.in{opacity:1;transform:none}
+.word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+.word>span{display:inline-block;transform:translateY(110%);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{transform:none}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-14px)}}
+.marquee{animation:marquee 38s linear infinite}.marquee:hover{animation-play-state:paused}
+.spin{animation:spin 12s linear infinite}.float{animation:float 5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.marquee,.spin,.float{animation:none}.word>span{animation:none;transform:none}html{scroll-behavior:auto}}
